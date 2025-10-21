@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hideaway</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+  
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f4f4f4;
+}
+.main {
+  position: relative;
+  background-image: url('https://img.freepik.com/free-vector/natural-green-template_1308-16499.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 90vh;
+  margin: 40px; 
+  overflow: hidden;
+}
+.main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  
+}
+.navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 25px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+
+
+.main ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.main ul li {
+  position: relative;
+}
+
+.main h3 {
+  font-size: 1.4rem;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.main ul li a:hover {
+  color: blue;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background-color: #0c2d48;
+  padding: 10px 20px;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.dropdown p {
+  color: white;
+  cursor: pointer;
+  margin: 0;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.dropdown p:hover {
+  color: #00bcd4;
+}
+
+.items:hover .dropdown {
+  display: flex;
+}
+
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 16px;
+  margin-right: 10px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f4c542;
+}
+
+.book-btn {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.welcome {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.welcome p {
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.welcome h1 {
+  font-size: 50px;
+  font-weight: 600;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.welcome em {
+  font-style: italic;
+  color: #f4c542;
+}
+.images {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 60px;
+  margin-top: 160px;
+}
+
+.images .img {
+  position: relative;
+  width: 350px;
+  height: 350px;
+  overflow: hidden;
+}
+
+.images .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.images .img .content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 26px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.images .img .content::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border: 2px solid white;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 1s ease;  
+  pointer-events: none;
+}
+
+.images .img:hover .content::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.history {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  margin: 100px auto;
+  width: 80%;
+}
+
+.info {
+  max-width: 700px;
+}
+
+.info h2 {
+  font-size: 32px;
+  color: #2e2e2e;
+  font-family: 'Georgia', serif;
+  margin-bottom: 25px; 
+  font-weight: 500;
+}
+
+.info h2 em {
+  font-style: italic;
+  color: #4b2c20;
+}
+
+.info p {
+  color: #555;
+  line-height: 1.7;
+  font-size: 16px;
+  margin-bottom: 40px; 
+}
+
+.his-btn {
+  background: transparent;
+  border: 1.5px solid #2e2e2e;
+  color: #2e2e2e;
+  padding: 10px 25px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block; 
+}
+
+.his-btn:hover {
+  background: #2e2e2e;
+  color: #fff;
+}
+
+
+.stay {
+  position: relative;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoXBfOqSrw1ZNlkv2ajaTGg40mUeWi_6JAQQ&s");
+  background-size: cover;
+  background-position: center;
+  height: 70vh;
+  margin: 40px; 
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+}
+
+.stay p {
+  color: white;
+  font-size: 48px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 25px; 
+}
+
+.stay-btn {
+background: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 12px 30px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.stay-btn:hover {
+  background: white;
+  color: #000;
+}
+
+.source {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  margin: 60px;
+  flex-wrap: wrap; 
+}
+
+
+.map-container {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 20px;
+}
+
+
+.map iframe {
+  width: 500px;
+  height: 400px;
+  border: none;
+  box-shadow: 0 4px 10px black;
+}
+
+
+.pics-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+
+.pics-container p {
+  font-weight: bold;
+  margin: 0;
+}
+
+
+.pics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 500px;
+}
+
+.pics img {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  
+}
+
+.footer {
+  background: url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/05/a9/c7/b4/treehouse-lodge.jpg?w=700&h=-1&s=1") no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  position: relative;
+  padding: 80px 20px;
+}
+
+.newsletter h2 {
+  font-size: 28px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.newsletter em {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.newsletter p {
+  margin: 10px 0 25px;
+  color: #ccc;
+  font-size: 15px;
+}
+
+.subscribe-form {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subscribe-form input {
+  width: 300px;
+  padding: 12px;
+  border: none;
+  outline: none;
+  border-radius: 3px;
+}
+
+.subscribe-form button {
+  padding: 12px 25px;
+  border: none;
+  background: white;
+  color: black;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.subscribe-form button:hover {
+  background: #ddd;
+}
+
+.footer-links {
+  margin-top: 50px;
+}
+
+.footer-links p {
+  font-size: 13px;
+  color: #b2b1b1;
+  margin-bottom: 10px;
+}
+
+.footer-links ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: white;
+}
+
+  </style>
+  <link rel="icon" href="https://i.pinimg.com/originals/48/3f/62/483f625d98b7347b0662ed38b039b9bb.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <header class="main">
+      <nav class="navbar">
+        <div class="logo">Hideaway Resort</div>
+          <ul class="nav-links">
+          <li class="items">
+            <a href="#">Home</a>
+          <div class="dropdown">
+                <p>Slide Header</p>
+                <p>Slide Classic</p>
+                <p>Static Header</p>
+                <p>Static Classic</p>
+                <p>Youtube Backgroung</p>
+                <p>Youtube Classic</p>
+                <p>Self-hosted video</p>
+                <p>Self-hosted Classic</p>
+            </div>
+          </li>
+           <li class="items">
+           <a href="#">Pages</a>
+          <div class="dropdown">
+                <p>Gallery</p>
+                <p>Aminities</p>
+                <p>Packages</p>
+                <p>Our History</p>
+            </div>
+          </li>
+           <li>
+            <a href="#">Contact</a>
+          </li>
+           <li class="items">
+            <a href="#">Elements</a>
+            <div class="dropdown">
+                <p>Buttons</p>
+                <p>Colors</p>
+                <p>Google Map</p>
+                <p>Grid</p>
+                <p>Icons</p>
+                <p>Layout Helpers</p>
+                <p>Model video</p>
+                <p>Slider</p>
+                <p>Typography</p>
+            </div></li> 
+          </ul>
+          <div class="right-section">
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-google"></i></a>
+        </div>
+           <button class="book-btn">Book Now</button>
+           </nav>
+        </div>
+        <div class="welcome">
+    <p>WEST VIRGINIA / UNITED STATES</p>
+      <h1>The <em>Hideaway</em> Inn</h1>
+    </div>
+    </header>
+  <div class="images">
+     <div class="img">
+      <img src="https://i.pinimg.com/originals/c6/37/24/c637242c8ac39178ba22a331918cb822.jpg"alt="forest resort1">
+       <div class="content">Gallery</div>
+    </div>
+     <div class="img">
+      <img src="https://wallpapercave.com/wp/XnRmqt5.jpg"alt="forest resort2" >
+    <div class="content">Amneities</div>
+    </div>  
+     <div class="img">
+      <img src="https://www.uniqhotels.com/media/hotels/42/1._jungle_landscape.jpg"alt="forest resort3" >
+    <div class="content">Packages</div>
+    </div>
+  </div>
+  <div class="history">
+    <div class="info">
+    <h2>An <em>Inviting </em> Escape</h2>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. 
+      Quod perspiciatis provident placeat quasi praesentium, vitae nobis ullam eos ut dicta,
+      consequatur modi quis sed magnam alias doloribus voluptatem. Impedit, accusantium.</p>
+    <button class="his-btn">Our History</button>
+     </div>
+  </div>   
+  
+  <div class="stay">
+    <p>Eagerly waiting to welcome you.</p>
+    <button class="stay-btn">Book Your Stay</button>
+  </div>
+
+  <div class="source">
+    <div class="map-container">
+    <p>123 Fake Street, Stone Ridge, NY 12345</p>
+    <div class="map"> 
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47555.71334404419!2d-74.2308027240452!3d41.84483115480005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89dce399926f4ae9%3A0x528cd0efc4b73deb!2sStone%20Ridge%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1760954951369!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    </div>
+    <div class="pics-container">
+     <p>Instagram/Facebook/Twitter</p>
+    <div class="pics" >
+      <img src="https://www.thesuitelife.com.hk/wp-content/uploads/2020/10/Lapa-Rios-Lodge-Costa-Rica-Jungle-and-Rainforest-Resorts.jpg" alt="pic1">
+      <img src="http://thesmartlocal.com/images/easyblog_articles/4759/Amazing-rainforest-hotels-malaysia-thesmartlocal-20.jpg" alt="pic2">
+      <img src="http://pix10.agoda.net/hotelImages/325/325693/325693_120726161324210.jpg?s=1024x768" alt="pic3">
+      <img src="https://usercontent.one/wp/www.hyssnaforestresort.com/wp-content/uploads/2023/07/treetop_top.jpg?media=1700143282" alt="pic4">
+      <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/2/forest-path-nikada.jpg" alt="pic5">
+      <img src="https://wallpapercave.com/wp/wp14106478.jpg" alt="pic6">
+    </div>
+    </div>
+  </div>
+    
+  <footer class="footer">
+    <div class="overlay">
+      <div class="newsletter">
+        <h2>Join the <em>Hideaway</em> Newsletters</h2>
+        <p>Subscribe to our mailing list to receive updates and promotional offers.</p>
+        <form class="subscribe-form">
+          <input type="email" placeholder="Enter Email Here" required>
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+
+      <div class="footer-links">
+        <p>
+          © Hideaway 2018 | Template crafted by Themewagon
+        </p>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Book Now</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Events</a></li>
+          <li><a href="#">Policies</a></li>
+          <li><a href="#">Term + Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+       
+
+</body>
+</html>
